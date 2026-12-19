@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN" class="lock"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDAB8D">
+<title>壶不说 · 唐朝人也这样？</title>
+<style>
+@font-face{font-family:HuInk;src:url('assets/MaShanZheng-Regular.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+html{background:#fdab8d;scrollbar-width:none;overscroll-behavior:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:#0e0a07;-webkit-tap-highlight-color:transparent}
+html.lock,html.lock body{overflow:hidden;position:relative;height:100%}
+button{border:none;outline-offset:5px;background:none;appearance:none;color:inherit;padding:0;font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px dashed currentColor}
+img,svg{display:block;user-select:none;-webkit-user-drag:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#journey{height:233vh;height:233svh}
+#stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;background:#fdab8d}
+#night,#caesura,#sky,#scatter,#brand{position:absolute;inset:0;pointer-events:none}
+#night{background:#12110f;opacity:0}
+#sun,#moon{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;will-change:transform}
+#sun{background:#f4431d;transform:translate(-50%,-50%)}
+#ground{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(116,33,11,.52),rgba(183,48,14,.18) 52%,rgba(179,56,16,0))}
+#pot{position:absolute;left:0;top:0;aspect-ratio:1;will-change:transform;transform-origin:0 0;pointer-events:none}
+#face,#squeeze{width:100%;position:absolute;top:0;left:0;transition:opacity 90ms;pointer-events:none}
+#squeeze{opacity:0}
+#pot.squash #face{opacity:0}
+#pot.squash #squeeze{opacity:1}
+#touch{position:absolute;left:11%;top:34%;width:69%;height:58%;border-radius:42%;pointer-events:auto;cursor:pointer;touch-action:none}
+#grip{position:absolute;transform:translate(-50%,-50%);border-radius:40%;pointer-events:auto;cursor:grab;touch-action:none}
+#grip:active,body.hold,body.hold *{cursor:grabbing!important}
+#grip:focus-visible{outline-color:#141210}
+#cue{position:absolute;color:#16100d;display:flex;flex-direction:column;align-items:flex-start;cursor:grab;transition:opacity .38s;white-space:nowrap;transform-origin:0 100%;touch-action:none}
+#cue span{font-size:clamp(15px,1.27vw,20px);font-weight:600;letter-spacing:.08em;position:absolute;left:93px;bottom:66px;transform:rotate(-6deg)}
+#cue svg{overflow:visible;width:105px;height:60px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#cue .stem{stroke-dasharray:190;stroke-dashoffset:190;animation:ink .65s .3s forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+#cue.remind svg{animation:hint 2.5s ease-in-out infinite}
+@keyframes hint{0%,60%,100%{transform:none}30%{transform:translate(-6px,4px)}}
+#halo{width:54px;height:54px;position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;opacity:0;border:2px solid #fff1d8}
+#halo.wake{animation:ping 2.7s ease-out infinite}
+@keyframes ping{0%,100%{transform:translate(-50%,-50%) scale(.48);opacity:0}12%{opacity:.85}65%,99%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+#chrome{display:flex;align-items:center;justify-content:space-between;position:absolute;top:max(20px,3.4vh);left:3.35vw;right:3.35vw;z-index:40;pointer-events:none}
+#dots{display:flex;gap:6px}
+#dots i{display:block;background:currentColor;width:clamp(9px,.82vw,14px);aspect-ratio:1;border-radius:50%}
+#controls{display:flex;align-items:center;gap:6px}
+#controls button{pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;transition:background-color .2s,transform .2s}
+#controls button:hover{background:#fff2dc55;transform:scale(1.07)}
+#controls button[hidden]{display:none}
+#replay svg{transition:transform .42s}
+#replay:hover svg{transform:rotate(-70deg)}
+#sound i{width:2.6px;background:currentColor;height:7px;border-radius:3px}
+#sound span{display:flex;gap:3px;align-items:center;height:24px}
+#sound i:nth-child(2){height:15px;animation-delay:-.33s}
+#sound i:nth-child(3){height:21px;animation-delay:-.19s}
+#sound i:nth-child(4){height:12px;animation-delay:-.57s}
+#sound i:nth-child(5){animation-delay:-.11s}
+#sound[aria-pressed="true"] i{animation-name:pulse;animation-duration:.65s;animation-direction:alternate;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+#sound[aria-pressed="false"] span:after{content:"";width:30px;height:2px;background:currentColor;position:absolute;transform:rotate(-43deg) translate(-1px,-1px)}
+@keyframes pulse{0%{height:5px}100%{height:20px}}
+#scatter{will-change:opacity}
+.glyph{position:absolute;top:0;left:0;width:1em;height:1em;line-height:1;display:grid;place-items:center;font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-weight:900;transform-origin:50% 50%;will-change:transform;white-space:nowrap}
+#chop{position:absolute;border:1.5px solid #f4431d;border-radius:17% 11% 12% 10%;display:flex;align-items:center;justify-content:center;gap:7%;opacity:0;transform:translate(-50%,-50%) rotate(-6deg)}
+#chop i{background:#f4431d;width:17%;border-radius:50%;aspect-ratio:1}
+#moon{background:#fdedcb}
+#sky{opacity:0;overflow:hidden}
+#brand{display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;color:#090706}
+#brand img{width:100%;height:auto}
+#brand p{margin:3% 0 0;letter-spacing:.17em;font-weight:600;white-space:nowrap;text-indent:.4em}
+.cloud{position:absolute;will-change:transform;width:62vw;color:#F4431D;overflow:visible}
+#east{left:0;top:12%}
+#west{right:0;bottom:8%}
+@media(max-width:700px){#chrome{left:6%;right:4%}#dots{gap:4px}#cue span{font-size:15px;left:30px;bottom:64px}#cue svg{width:74px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#cue .stem{stroke-dashoffset:0}}
+#cue.narrow span{bottom:91px;left:auto;right:0}
+#cue.narrow svg{width:100px;height:90px}
+#cue svg{transition:opacity .2s}
+*{text-size-adjust:100%;-webkit-text-size-adjust:100%}
+:root{--black:#100f0d;--red:#f4431d;--cream:#fdedcb;--blush:#fdab8d;--green:#417962;--song:"Songti SC","STSong","Noto Serif CJK SC",serif}
+[hidden]{display:none!important}
+::selection{background:var(--black);color:var(--cream)}
+#chrome{position:fixed}
+#journey{height:300svh;background:var(--cream)}
+body{color:var(--black)}
+#brand{transform-origin:center}
+.section{isolation:isolate;position:relative;display:grid;align-items:center;min-height:100svh;padding:9vh 0 7vh;overflow:hidden}
+.origin{background:var(--cream);margin-top:-55svh}
+.lock .section{display:none}
+body h1,body h2,body h3,body p,body figure{margin:0}
+.pair{width:min(88vw,154vh,1640px);margin:auto;display:grid;align-items:center;grid-template-columns:49% 44%;gap:7%;font-size:clamp(13px,min(1.35vw,2.34vh),25px);position:relative}
+.specimen{position:relative;aspect-ratio:.91;align-self:center;width:100%;isolation:isolate}
+.halo-disc,.reveal-disc{position:absolute;aspect-ratio:1;width:94%;left:3%;top:4%;background:var(--red);border-radius:50%;z-index:-2;transition:transform .6s,background .5s}
+.base-shadow{position:absolute;width:67%;height:9%;left:16.5%;bottom:11%;z-index:-1;background:radial-gradient(ellipse closest-side,#46291388,#612c1129 59%,transparent);transition:transform .4s}
+.relic{position:absolute;height:85%;top:-.6%;left:50%;transform:translate(-50%);cursor:zoom-in;transition:transform .4s,opacity .24s}
+.relic>svg,#secondRelic>svg{height:100%;width:auto;overflow:visible}
+.loupe{position:absolute;background:var(--cream);border-radius:50%;width:2.55em;height:2.55em;right:-2.15em;bottom:18%;display:grid;place-items:center;color:var(--black);opacity:0;transition:opacity .25s}
+.loupe svg{width:53%;stroke:currentColor;stroke-width:1.7;fill:none}
+.relic:hover .loupe,.relic:focus-visible .loupe{opacity:1}
+.cartoon{aspect-ratio:1;position:absolute;left:50%;width:84%;top:8%;transform:translate(-50%,5%) rotate(-8deg) scale(.85);pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.4,1),opacity .2s;overflow:hidden}
+.cartoon img{width:300%}
+.specimen.compare .relic{pointer-events:none;opacity:0;transform:translate(-50%,3%) scale(.84)}
+.compare .cartoon{opacity:1;transform:translate(-50%,-1%) rotate(0)}
+.compare .halo-disc{background:var(--blush);transform:scale(.96)}
+.compare .base-shadow{transform:scale(.8)}
+.switch{position:absolute;bottom:-.3em;left:50%;transform:translateX(-50%);display:flex;align-items:center;border:1.4px solid;border-radius:40px;padding:3px;font-size:max(.87em,14px);font-weight:550}
+.switch button{white-space:nowrap;padding:.38em 1.25em;border-radius:40px;min-width:5.4em}
+.switch button[aria-pressed=true]{color:var(--cream);background:var(--black)}
+.switch button[aria-pressed=false]:hover{color:#b4320d}
+.eyebrow{display:flex;align-items:center;font:700 max(.76em,13px)/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;gap:.95em}
+.eyebrow b{font-family:"PingFang SC",sans-serif;font-size:1.16em;font-weight:600}
+.eyebrow i{width:2.5em;height:1.3px;background:currentColor}
+.intro-copy{padding:0 0 1.3em}
+.intro-copy .eyebrow{color:#ac331e}
+.intro-copy h1{font:900 4.35em/1.25 var(--song);letter-spacing:-.055em;white-space:nowrap;margin:.33em 0 .1em -.04em;display:flex;align-items:center}
+.tang{font:900 .29em/1 var(--song);letter-spacing:0;background:#d63b18;color:var(--cream);display:inline-grid;place-items:center;width:1.44em;height:1.49em;transform:rotate(-5deg) translateY(-.48em);margin-left:.75em;border-radius:10% 17% 9% 19%;outline:1.5px solid #d63b18;outline-offset:2px}
+.subname{font-weight:550;font-size:1.27em;letter-spacing:.09em;margin-bottom:1.85em}
+.intro-copy p{max-width:23em;font-size:1.075em;line-height:1.82;letter-spacing:.025em;text-wrap:pretty}
+.intro-copy p+p{margin-top:.64em}
+.tombstone{display:flex;align-items:center;justify-content:space-between;gap:.8em;border-top:1.2px solid;margin-top:2.35em;padding-top:1.1em;font-size:max(.81em,13px);line-height:1.85}
+.tombstone div span{display:block}
+.provenance{color:inherit;font-weight:600;text-decoration:none;display:inline-flex;gap:.3em;align-items:center;white-space:nowrap;border-bottom:1px solid;line-height:1.6}
+.provenance span{font:normal 1.3em/1 'Helvetica Neue',sans-serif;transition:transform .2s}
+.provenance:hover span{transform:translate(3px,-3px)}
+.quiz{background:var(--blush);padding:10vh 0 7vh}
+.quiz-grid{grid-template-columns:46% 49%;gap:5%;width:min(86vw,149vh,1580px)}
+.eyebrow.number{gap:.72em}
+.eyebrow.number em{font-style:normal;font-weight:500;letter-spacing:.1em}
+.quiz-copy h2{position:relative;width:103%;margin:1.3em 0 1.95em -1%;aspect-ratio:5.23;overflow:hidden}
+.quiz-copy h2 img{width:100%;position:absolute;top:50%;transform:translateY(-50%)}
+.quiz-copy h3{font-size:1.65em;letter-spacing:.015em;font-weight:600;line-height:1.55;outline:none}
+#choices{display:grid;gap:.75em;margin-top:1.6em;width:91%}
+#choices button{border:2px solid var(--black);display:flex;align-items:center;text-align:left;font-size:1.14em;font-weight:550;letter-spacing:.03em;border-radius:3em;gap:.96em;line-height:1.5;padding:.55em .72em;transition:background .15s,transform .18s,box-shadow .18s;background:transparent}
+#choices button span{font:700 .85em/1 "Helvetica Neue",Arial,sans-serif;display:inline-grid;place-items:center;width:2.04em;height:2.04em;background:var(--black);color:var(--blush);border-radius:100%}
+#choices button:hover,#choices button:focus-visible{background:var(--cream);transform:translate(-2px,-3px);box-shadow:3px 4px var(--black)}
+#choices button:active{transform:none;box-shadow:none}
+#choices button:hover span{color:var(--cream)}
+.illustration{position:relative;width:100%;aspect-ratio:1}
+#pond{position:absolute;width:107%;top:4%;left:-2%}
+#answer .verse{font:900 1.91em/1.56 var(--song);letter-spacing:.03em;margin:.6em 0}
+mark{background:transparent;color:inherit;position:relative;display:inline-block}
+mark:after{content:"";position:absolute;inset:5% -10%;border:.075em solid #b42e14;transform:rotate(-8deg);border-radius:58% 49% 56% 44%}
+#answer .fact{line-height:1.76;font-size:1.085em}
+#again{margin-top:1.45em;display:inline-flex;align-items:center;gap:.4em;line-height:1.4;font-size:.97em;padding:.56em 1.15em;color:var(--cream);background:var(--black);border-radius:30px}
+#again svg{width:1.15em;transition:transform .25s}
+#again:hover svg{transform:rotate(-60deg)}
+#evidence{position:absolute;inset:0}
+.reveal-disc{width:82%;left:9%;top:0;background:var(--cream)}
+#evidence .base-shadow{bottom:15%}
+#secondRelic{position:absolute;left:50%;height:82%;top:-1%;transform:translateX(-50%);cursor:zoom-in}
+#secondRelic:hover{transform:translateX(-50%) scale(1.025)}
+#evidence figcaption{position:absolute;bottom:-3%;left:50%;transform:translateX(-50%);font-size:max(.85em,13px);white-space:nowrap;display:flex;align-items:center;flex-direction:column;gap:.33em}
+#evidence figcaption b{font-size:1.13em;font-weight:600}
+.mini-pot{position:absolute;width:30%;bottom:15%;right:3%;pointer-events:none;transform:rotate(69deg)}
+.mini-pot div{aspect-ratio:.8;overflow:hidden}
+.mini-pot img{width:375%;margin-left:-134%}
+@keyframes turn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tumble{from{transform:translate(0,-12%) rotate(-6deg)}to{transform:translate(0,0) rotate(69deg)}}
+.answered #answer,.answered #evidence{animation:turn .4s ease-out both}
+.answered .mini-pot{animation:tumble .65s .2s cubic-bezier(.3,1.5,.6,1) both}
+#zoom{position:fixed;padding:0;border:none;color:var(--cream);background:#161513;max-height:94dvh;width:min(92vw,870px);max-width:none;overflow:auto;outline:none}
+#zoom::backdrop{background:#110e0acc}
+body:has(dialog[open]){overflow:hidden}
+#exit{position:absolute;right:15px;top:15px;border-radius:100%;background:#151410;color:var(--cream);font:300 29px/1 Helvetica,Arial;width:42px;height:42px}
+.big-photo{display:flex;justify-content:center;background:#12110f}
+#actual{max-width:100%;max-height:65dvh;object-fit:contain}
+.reading{display:flex;gap:18px;justify-content:space-between;align-items:center;padding:25px 5%;flex-wrap:wrap}
+.reading h3{font:700 21px var(--song)}
+.reading p{line-height:1.6;font:600 17px/1.6 var(--song)}
+.reading a{font-size:14px}
+@media(max-width:980px) and (min-width:761px){.pair{width:92vw;gap:4%;grid-template-columns:46% 50%}.intro-copy h1{font-size:3.7em}.quiz-grid{grid-template-columns:49% 47%}.tombstone{display:block}.tombstone div{margin-bottom:7px}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.section{min-height:100svh;padding:11svh 0 7svh}
+.pair{width:min(85vw,62vh,510px);display:flex;gap:3.8svh;flex-direction:column;font-size:clamp(13px,3.4vw,18px)}
+.specimen{width:min(77vw,42svh);margin:0 auto}
+.intro-copy{padding:0;width:100%}
+.intro-copy h1{font-size:3.65em;margin:.28em 0 .1em}
+.intro-copy p{max-width:none;font-size:1.1em;line-height:1.7}
+.subname{margin-bottom:1em;font-size:1.12em}
+.tombstone{font-size:max(.84em,11.5px);margin-top:1.4em}
+.eyebrow{font-size:11px}
+.switch{font-size:12px;bottom:-1em}
+.switch button{padding:.4em .8em}
+.loupe{opacity:1;right:-1.5em;width:2em;height:2em}
+.quiz-grid{gap:2.3svh;display:grid;grid-template-areas:"head" "title" "ip" "ask";grid-template-columns:100%;grid-template-rows:auto auto auto auto}
+.quiz-copy{display:contents}
+.quiz-copy .number{grid-area:head;justify-content:center}
+.quiz-copy h2{grid-area:title;width:100%;margin:0}
+.illustration{grid-area:ip;width:min(61vw,32svh);justify-self:center}
+#pond{top:0;width:111%;left:-4%}
+#ask,#answer{grid-area:ask}
+.quiz-copy h3{text-align:center;font-size:1.42em}
+#choices{margin:1.32em auto 0;width:100%}
+#choices button{font-size:1.19em;border-width:1.6px}
+#answer{text-align:center}
+#answer .verse{font-size:1.64em}
+#answer .fact{font-size:1em}
+#evidence figcaption{font-size:11px;bottom:-6%;gap:0}
+.answered .illustration{margin-bottom:1.3em}
+.reading{padding:18px 22px;flex-direction:column;gap:10px}
+.reading h3{font-size:18px}
+.reading p{font-size:16px}
+}
+@media(max-width:360px){.intro-copy h1{font-size:3em}.tombstone{display:block}.tombstone .provenance{margin-top:6px}}
+
+.origin{background:transparent}
+.version{display:grid}
+.version>div{grid-area:1/1}
+.version>div[hidden]{display:block!important;visibility:hidden}
+.intro-copy h1{letter-spacing:-.04em}
+.mini-pot{width:26%;bottom:14%;right:2%}
+.quiz-copy h3{letter-spacing:.005em}
+#answer h3 strong{font:700 .66em/1 Arial;text-align:center;display:inline-grid;place-items:center;vertical-align:.14em;width:1.85em;aspect-ratio:1;background:var(--black);color:var(--cream);border-radius:50%;margin-right:.57em}
+@media(min-width:761px) and (min-aspect-ratio:4/5){.quiz-copy{display:grid}.quiz-copy .number,.quiz-copy h2{grid-column:1}.quiz-copy #ask,.quiz-copy #answer{display:block;grid-area:3/1}.quiz-copy #ask[hidden],.quiz-copy #answer[hidden]{display:block!important;visibility:hidden}}
+@media(max-width:760px),(max-aspect-ratio:4/5){.quiz.answered{padding-top:11svh}#answer .verse{font-size:min(5.64vw,1.65em)}.origin .version p{font-size:1.06em}.mini-pot{right:0}.quiz-copy h2{width:99%}}
+
+body{background:var(--cream)}
+
+
+#ask h3,#response{outline:none}
+#choices button{position:relative}
+#choices button.miss,#choices button.miss:hover{opacity:1;color:#892a17;-webkit-text-fill-color:#892a17;border-color:#b13d24;cursor:default;background:transparent;transform:none;box-shadow:none}
+#choices button.miss span{color:var(--blush);-webkit-text-fill-color:var(--blush);background:#b13d24}
+#choices button.miss:after,#choices button.miss:before{content:"";height:2.5px;background:currentColor;border-radius:6px;width:1em;position:absolute;right:1.14em;top:49%;transform:rotate(45deg)}
+#choices button.miss:before{transform:rotate(-45deg)}
+#pond{transform-origin:50% 88%;object-fit:contain;height:93%}
+#sticker{width:31%;height:30%;object-fit:contain;position:absolute;right:-2.7%;bottom:14%;pointer-events:none}
+.quiz[data-question="2"] #sticker{width:29%;right:-3.8%}
+.quiz[data-question="4"] #sticker{width:29%;right:-3.8%}
+.quiz[data-question="6"] #sticker{width:30%;right:-1.9%}
+.answered #sticker{animation:turn .44s .13s ease-out both}
+#answer mark:after{inset:5% -.16em;transform:rotate(-5deg)}
+.quiz[data-question="1"] mark:after{transform:rotate(-9deg)}
+#answer .act-row{margin-top:1.35em;display:flex;gap:1.3em;align-items:center}
+#again,#forward{font-weight:550;line-height:1.4;font-size:.97em;margin:0;transition:transform .2s}
+#again{color:var(--black);background:none;padding:.6em .35em}
+#forward{vertical-align:middle;color:var(--cream);background:var(--black);border-radius:40px;padding:.6em 1.28em;display:inline-flex;gap:.6em;align-items:center}
+#forward span{font:normal 1.28em/1 Arial;display:inline-block;transition:transform .2s}
+#forward:hover span{transform:translateX(.18em)}
+#forward:active{transform:translateY(2px)}
+#details{flex-basis:100%;font-size:13px;line-height:1.6;color:var(--cream);opacity:.78}
+#zoom .reading{row-gap:12px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #answer .act-row{justify-content:center}
+ #pond{height:100%}
+ #details{text-align:center}
+ .quiz-copy h3{font-size:clamp(16px,4.64vw,1.42em)}
+ #answer .fact{font-size:clamp(12px,3.46vw,1em)}
+}
+@media(max-width:365px){#ask h3{font-size:4.9vw}#answer .fact{font-size:3.54vw}}
+
+html,body,.quiz{overflow-anchor:none}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .quiz-grid #ask[hidden],.quiz-grid #answer[hidden]{display:block!important;visibility:hidden}
+ .quiz-grid .illustration{margin-bottom:1.15em}
+ .quiz-copy #ask h3,.quiz-copy #answer h3{line-height:1.5}
+}
+#choices button:hover:not(:disabled),#choices button:focus-visible{transform:none}
+
+.quiz.resting #choices button:enabled:hover:not(:focus-visible){background:transparent;box-shadow:none;transform:none}
+.quiz.resting #choices button:enabled:hover:not(:focus-visible) span{color:var(--blush)}
+.quiz:not([data-question="1"]) #answer mark:after{transform:rotate(-3deg)}
+#translate{background:#fdedcb}
+.translator{grid-template-columns:44% 49%}
+.translator h2{font:900 4.4em/1.2 var(--song);letter-spacing:-.04em;margin:.35em 0 .54em}
+#phrases{display:flex;gap:.55em;flex-wrap:wrap;margin-bottom:1.5em}
+#phrases button,.pill{border-radius:3em;padding:.56em 1.24em;font-size:1em;font-weight:550;border:1.5px solid var(--black)}
+#phrases button:hover{background:var(--blush)}
+#phrases button[aria-pressed=true],.pill{color:var(--cream);background:var(--black)}
+.pill:hover{color:var(--black);background:var(--blush)}
+#write{border:1.6px solid;border-radius:1.1em;padding:1em}
+#write>div{display:flex;justify-content:space-between;align-items:center}
+#input{background:none;display:block;width:100%;font:inherit;font-size:1.18em;outline:none;resize:none;color:inherit;min-height:4em;border:0}
+#input::placeholder{color:#846748}
+#write:focus-within{box-shadow:0 0 0 2px var(--black)}
+#write small,#info{font-size:max(13px,.78em);color:#785635}
+#info{margin-top:.7em;min-height:1.6em}
+.artwork{width:100%;position:relative;text-align:center}
+.round{width:94%;position:absolute;top:4%;aspect-ratio:1;left:3%;background:var(--red);border-radius:50%}
+#preview{width:89%;position:relative;display:block;margin:0 auto 1.1em}
+#save{position:relative;background:var(--cream);color:var(--black)}
+#save:hover{background:var(--black);color:var(--cream)}
+#goodbye{background:#12110f;color:var(--cream);justify-items:center;height:100svh}
+.lastScene{text-align:center;position:relative;z-index:1}
+#lastMoon{width:min(76vh,92vw);position:absolute;left:50%;top:50%;transform:translate(-50%,-47%);border-radius:50%;aspect-ratio:1;background:#f4431d}
+#line{font:900 clamp(26px,5.45vmin,75px)/1.35 var(--song);letter-spacing:.07em;position:relative;min-height:1.5em;z-index:2}
+#lastGrip{display:block;width:min(72vw,50vh);position:relative;margin:4vh auto 0;cursor:grab;touch-action:none;transform-origin:75% 30%;transition:transform .55s}
+#lastBody{display:block;width:100%;height:auto;pointer-events:none}
+#breath{position:absolute;top:69%;left:35.55%;width:16.5%;height:2.5%;display:flex;justify-content:space-around}
+#breath i{width:15.15%;border-radius:50%;background:radial-gradient(at 28% 24%,#493930,#2d211b 77%)}
+.ready #breath i{animation:dotjump 1.6s infinite ease-in-out}
+.ready #breath i:nth-child(2){animation-delay:.14s}.ready #breath i:nth-child(3){animation-delay:.28s}
+@keyframes dotjump{0%,50%,100%{transform:none}22%{transform:translateY(-150%)}}
+.shy #lastGrip{transform:rotate(-9deg)}
+.said #lastGrip{animation:bow 1.45s ease-in-out}
+@keyframes bow{35%,55%{transform:translate(-18%,-13%) rotate(-55deg) scale(.9)}}
+.said #line span{display:inline-block;animation:glide .56s ease-out both;animation-delay:calc(.53s + var(--n)*.09s)}
+@keyframes glide{from{opacity:0;transform:translateY(2.2em) rotate(-13deg)}}
+#once{visibility:hidden;opacity:0;margin-top:4vh;font-size:14px}
+.said #once{visibility:visible;opacity:1;transition:opacity .5s 1.75s}
+.aboutEntry{display:grid;place-items:center;background:#12110f;padding:0 0 clamp(60px,11svh,136px)}
+.aboutEntry a{display:inline-flex;align-items:center;gap:1em;border-radius:999px;background:var(--cream);color:var(--black);padding:.45em .48em .45em 1.35em;text-decoration:none;letter-spacing:.045em;font-size:clamp(21px,1.78vw,31px);font-weight:650;transition:background .2s}
+.aboutEntry span{display:grid;place-items:center;width:1.85em;aspect-ratio:1;border-radius:50%;background:var(--red);color:var(--cream);font:500 1em/1 Arial,sans-serif;letter-spacing:0;transition:transform .25s}
+.aboutEntry a:hover,.aboutEntry a:focus-visible{background:var(--blush)}
+.aboutEntry a:hover span,.aboutEntry a:focus-visible span{transform:rotate(45deg)}
+footer{background:var(--blush);padding:5.5vw 7%;display:flex;justify-content:space-between;align-items:center}
+footer img{width:min(18vw,230px)}
+footer nav{display:flex;gap:3vw;align-items:center;font-size:clamp(14px,1.28vw,20px);font-weight:550}
+footer a{text-decoration:none;color:inherit}
+footer a:hover,footer button:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .translator article{width:100%}.translator h2{font-size:3.5em}
+ #phrases{gap:.45em}#phrases button{padding:.48em .85em}
+ .artwork{width:min(75vw,38svh)}.translator{gap:1.5vh}
+ #input{font-size:16px;min-height:3em}
+ footer{flex-direction:column;padding:12vw 4%;gap:6vw}footer img{width:32vw}footer nav{gap:6vw}
+}
+@media(prefers-reduced-motion:reduce){.said #line span{opacity:1}.said #once{transition:none}}
+#lastMoon{width:min(58vh,87vw);transform:translate(-50%,-47%)}
+#lastGrip{margin-top:6.7vh}
+#once{margin-top:6.7vh}
+#lastMoon{top:49.15%}
+@keyframes glide{from{opacity:0;transform:translate(-2.7em,5.4em) rotate(-13deg)}}
+@media(max-aspect-ratio:2/3){#lastMoon{width:79vw}}
+.said #once{color:var(--cream)}
+
+</style>
+</head>
+<body>
+<main id="journey"><section id="stage" aria-label="壶不说">
+<div id="night"></div><div id="sun"></div><div id="ground"></div>
+<div id="pot"><canvas id="face" width="1254" height="1254" aria-hidden="true"></canvas><img id="squeeze" src="assets/press.png" alt=""><div id="touch"></div></div><button id="grip" aria-label="提起壶柄，向左倒出诗句"></button>
+<div id="halo"></div>
+<button id="cue" style="opacity:0" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 105 60"><path class="stem" d="M100 5 Q80 50 54 32 C36 15 67 7 52 33 Q37 56 4 51"/><path d="M15 42 3 51 16 59"/></svg><span id="hint">提起壶柄，向左倒</span></button>
+<div id="scatter" aria-hidden="true"><div id="chop"><i></i><i></i><i></i></div></div>
+<div id="sky" aria-hidden="true">
+<div id="moon"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="scrollcloud" fill="currentColor">
+<path d="M-160 219V78H57C72 60 94 51 119 54C142 5 202 0 234 39C285 18 337 35 352 83C376 34 421 18 472 25C528 31 568 79 562 130H714C754 130 771 101 754 78C740 59 712 70 713 85C714 96 726 98 729 88C735 99 722 109 709 102C683 88 705 40 746 56C800 76 781 151 724 152H548C535 187 508 204 476 207H339C312 208 309 226 325 234C344 243 376 222 378 250C378 262 364 272 352 268H-160Z"/>
+<path d="M-130 244H315Q339 245 337 262H-130Z"/>
+<path fill="none" stroke="#fdab8d" stroke-width="5" stroke-linecap="round" d="M-55 194H134C235 194 227 110 186 107C143 103 142 162 169 153C179 150 181 139 173 136M223 177H434C563 177 529 66 469 69C411 71 409 143 452 138C469 136 480 116 465 107M263 150C326 155 333 72 277 75C241 74 246 121 267 111"/>
+<path d="M531 197H802C815 197 819 204 809 211H513ZM385 233H634C647 232 647 245 637 245H392Z"/>
+</g></defs></svg>
+<svg class="cloud" id="east" viewBox="0 0 850 288"><use href="#scrollcloud"/></svg>
+<svg class="cloud" id="west" viewBox="0 0 850 288"><use href="#scrollcloud" transform="translate(850 0) scale(-1 1)"/></svg>
+<div id="brand"><img src="assets/word.png" alt=""><p>嘴上说没事，一倒全是诗。</p></div>
+</div>
+
+<div class="sr" aria-live="polite" id="readout"></div>
+</section></main>
+<section class="section origin" id="origin" aria-labelledby="originTitle">
+<div class="pair">
+ <div class="specimen" id="specimen">
+  <div class="halo-disc"></div>
+  <div class="base-shadow"></div>
+  <button class="relic" id="relic" aria-label="放大我有方寸心诗文瓷壶" aria-haspopup="dialog">
+    <svg viewBox="161 145 660 1000" class="vase" role="img" aria-label="长沙博物馆藏，我有方寸心诗文瓷壶正面">
+    <defs><clipPath id="silhouette"><path d="M266 162C269 147 378 149 424 153Q670 176 709 174Q733 173 749 172C754 179 739 187 723 191C678 206 683 405 704 480Q705 486 726 501C781 549 817 625 817 701C818 804 783 925 755 1048C754 1059 765 1077 757 1091C740 1120 590 1140 458 1140C358 1136 244 1119 233 1090C229 1079 234 1068 234 1056C214 975 167 812 166 692C166 591 206 521 286 475C309 441 327 244 306 203C299 181 272 175 266 162Z"/></clipPath></defs>
+    <image width="1000" height="1250" href="assets/reference.jpg" clip-path="url(#silhouette)"/></svg>
+    <span class="loupe" aria-hidden="true"><svg viewBox="0 0 22 22"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 6 6M6 9h6M9 6v6"/></svg></span>
+  </button>
+  <div class="cartoon" aria-hidden="true"><img src="assets/model.png" alt=""></div>
+  <div class="switch" role="group" aria-label="原件与角色对照"><button id="original" aria-pressed="true">原器</button><button id="toon" aria-pressed="false">壶不说</button></div>
+ </div>
+ <article class="intro-copy">
+  <div class="eyebrow"><b>文物溯源</b><i></i>ORIGIN</div>
+  <h1 id="originTitle">我有方寸心<span class="tang">唐</span></h1>
+  <div class="subname">长沙窑诗文瓷壶</div>
+  <div class="version"><div id="true-copy">
+   <p>刚才的二十个字，写在这把壶上。</p>
+   <p>唐代长沙窑的瓷器上，有人写买卖，有人写离别。这把壶上，写诗的人有些话不知跟谁说，就请风吹开云，讲给月亮听。</p>
+  </div>
+  <div id="cartoon-copy" hidden>
+   <p>壶嘴叫作“流”，也是壶不说的小嘴。</p>
+   <p>外撇的壶口和圆圆的肚子也保留下来。至于肚子上写的那二十个字，壶不说咽回去了，只留了三个点。</p>
+  </div>
+  </div><div class="tombstone"><div><span>长沙望城铜官窑窑址出土</span><span>高 18 cm　口径 8 cm　底径 10.7 cm</span></div><a class="provenance" href="https://www.csm.hn.cn/wyfcx/book/show-102.html" target="_blank" rel="noopener noreferrer" aria-label="长沙博物馆藏，查看馆方原件">长沙博物馆藏 <span>↗</span></a></div>
+ </article>
+</div>
+</section>
+<section class="section quiz" id="quiz" aria-labelledby="quiztitle">
+ <div class="pair quiz-grid">
+ <div class="quiz-copy">
+ <div class="eyebrow number" id="progress"><b>第一题</b><i></i>01 <em>/ 06</em></div>
+ <h2 id="quiztitle"><img src="assets/chapter.png" alt="唐朝人也这样？"></h2>
+ <div class="sr" id="feedback" aria-live="polite"></div><div id="ask">
+ <h3 tabindex="-1">买不起酒，又怕花鸟笑话。<br>诗里的人想了个什么办法？</h3>
+ <div id="choices">
+ <button data-choice="A"><span>A</span>把酒杯藏进袖子</button>
+ <button data-choice="B"><span>B</span>向花和鸟各借一文</button>
+ <button data-choice="C"><span>C</span>往池边一躺，装醉</button>
+ </div>
+ </div>
+ <div id="answer" hidden>
+ <h3 id="response" tabindex="-1"></h3>
+ <p class="verse"></p>
+ <p class="fact">“佯醉”的“佯”就是假装。<br>连花鸟会不会笑自己，他都想到了。</p>
+ <div class="act-row"><button id="forward">下一题</button><button id="again"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>再猜一次</button></div>
+ </div>
+ </div>
+ <div class="illustration">
+  <img src="assets/pond.png" alt="站在池边的壶不说正偷看一旁的花和燕子" id="pond">
+  <figure id="evidence" hidden>
+    <div class="reveal-disc"></div><div class="base-shadow"></div>
+    <button id="secondRelic" aria-label="放大去岁无田种诗文瓷壶" aria-haspopup="dialog">
+     <svg viewBox="385 94 310 472" role="img" aria-label="长沙博物馆藏，去岁无田种诗文瓷壶正面">
+      <defs><clipPath id="jiu"><path d="M427 100 Q436 97 514 100 L652 103 Q668 103 650 108C624 117 628 203 633 256C672 285 691 322 690 359C687 409 668 476 652 518 Q658 538 649 542C611 566 467 570 423 541Q409 535 419 516C407 483 385 393 390 347C394 309 416 274 449 251C454 176 459 116 437 106Z"/></clipPath></defs>
+      <image width="1080" height="651" href="assets/p1.jpg" clip-path="url(#jiu)"/>
+     </svg>
+    </button>
+    <img id="sticker" alt="" hidden><div class="mini-pot" aria-hidden="true"><div><img src="assets/acts.png" alt=""></div></div>
+    <figcaption><b>唐 · “去岁无田种”诗文瓷壶</b><a class="provenance" href="https://www.csm.hn.cn/wyfcx/book/show-93.html" target="_blank" rel="noopener noreferrer" aria-label="打开长沙博物馆去岁无田种原件展签">长沙博物馆藏 <span>↗</span></a></figcaption>
+  </figure>
+ </div>
+ </div>
+</section>
+<div id="lastActs" hidden>
+<section id="translate" class="section"><div class="pair translator">
+<article><div class="eyebrow"><b>有话壶说</b><i></i>TRANSLATE</div>
+<h2>嘴硬翻译器</h2>
+<div id="phrases"><button type="button" aria-pressed="true">没想你。</button><button type="button" aria-pressed="false">就路过。</button><button type="button" aria-pressed="false">不用送了。</button><button type="button" aria-pressed="false">我没生气。</button><button type="button" aria-pressed="false">没想家。</button><button type="button" aria-pressed="false">没事，睡吧。</button></div>
+<form id="write">
+<textarea id="input" aria-label="写一句自己的话" maxlength="60" rows="2" placeholder="或者，写一句自己的话…"></textarea>
+<div><small id="count">0 / 60</small><button class="pill" id="send">题在壶上 <span>↗</span></button></div>
+</form>
+<p id="info" role="status"></p>
+</article>
+<div class="artwork"><div class="round"></div><canvas id="preview" width="1448" height="1448" role="img"></canvas>
+<button id="save" class="pill">下载诗卡　↓</button></div>
+</div></section>
+<section id="goodbye" class="section">
+<div id="lastMoon"></div><div class="lastScene">
+<div id="line" aria-live="polite">等一下。</div>
+<button id="lastGrip" aria-label="提起壶柄，听听壶不说想说什么"><canvas id="lastBody" width="1254" height="1254" aria-hidden="true"></canvas><span id="breath" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button id="once">再听一次 ↻</button>
+</div></section>
+<div class="aboutEntry"><a href="about/" data-about="profile">关于壶不说<span aria-hidden="true">↗</span></a></div>
+<footer><img src="assets/word.png" alt="壶不说"><nav><a href="about/#sources" data-about="sources">文物出处</a><button id="againAll">从头再来</button></nav></footer>
+</div>
+<dialog id="zoom">
+ <button id="exit" aria-label="关闭大图">×</button>
+ <div class="big-photo"><img src="assets/reference.jpg" id="actual" alt=""></div>
+ <div class="reading"><h3 id="artname"></h3><p id="inscribed"></p><a class="provenance" id="exhibit" href="#" target="_blank" rel="noopener">长沙博物馆藏 ↗</a><div id="details"></div></div>
+</dialog>
+<div id="chrome"><div id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="controls"><button id="replay" title="再倒一次" aria-label="重新体验" hidden><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+<button id="sound" title="开启声音" aria-label="开启声音" aria-pressed="false"><span><i></i><i></i><i></i><i></i><i></i></span></button></div></div>
+<script src="assets/matter.min.js"></script>
+<script id="questions" type="application/json">[{"id":"P1","name":"“去岁无田种”诗文瓷壶","date":"唐","dimensions":"高15.6cm、口径13.1cm、底径10.4cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"去岁无田种，今春乏酒财。恐他花鸟笑，佯醉卧池台。","url":"https://www.csm.hn.cn/wyfcx/book/show-93.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/4a0cb21f4e2d268b76e05fd980544efb.jpg","prompt":"买不起酒，又怕花鸟笑话。|诗里的人想了个什么办法？","success":"猜对了，他在装醉。","explain":"“佯醉”的“佯”就是假装。|连花鸟会不会笑自己，他都想到了。","alt":"池边的壶不说偷偷看着花和燕子","key":"佯醉","choices":["把酒杯藏进袖子","向花和鸟各借一文","往池边一躺，装醉"],"correct":2,"viewBox":"385 94 310 472","path":"M427 100 Q436 97 514 100 L652 103 Q668 103 650 108C624 117 628 203 633 256C672 285 691 322 690 359C687 409 668 476 652 518 Q658 538 649 542C611 566 467 570 423 541Q409 535 419 516C407 483 385 393 390 347C394 309 416 274 449 251C454 176 459 116 437 106Z","width":1080,"height":651,"photo":"assets/p1.jpg","image":"assets/pond.png"},{"id":"P2","name":"“客来莫直入”诗文瓷壶","date":"唐","dimensions":"残高16.2cm、底径9.3cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"客来莫直入，直入主人嗔。打门三五下，自有出来人。","url":"https://www.csm.hn.cn/wyfcx/ge/show-40.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/952c62012a693bd02be24b8e0c0f5eab.jpg","prompt":"朋友家的门开着。|按壶上写的，进门前要做什么？","success":"先敲上三五下。","explain":"“打门”就是敲门。|这首诗连敲几下都写了。","alt":"壶不说抬起小脚，在半开的门外探头","key":"打门三五下","choices":["敲上三五下","探头先喊一声","推门进去递拜帖"],"correct":0,"viewBox":"265 100 198 281","path":"M310 173L315 129 337 134Q343 133 343 118C344 106 348 103 357 106L366 104 392 115Q417 124 418 147L421 175C450 192 460 207 459 246C457 287 449 319 436 352Q445 362 426 370C403 382 315 378 293 364Q284 359 290 352C277 329 264 261 269 223Q274 187 310 173Z","width":730,"height":440,"photo":"assets/p2.jpg","image":"assets/q2.png"},{"id":"P3","name":"“买人心惆怅”诗文瓷壶","date":"唐","dimensions":"残高18.9cm、底径9.5cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"买人心惆怅，卖人心不安。题诗安瓶上，将与买人看。","url":"https://www.csm.hn.cn/wyfcx/tishi/show-114.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/215238cd41412cb9ee4d9ebc74632e1e.jpg","prompt":"买家犹豫，卖家也着急。|卖家请买家看什么？","success":"他请买家读瓶上的诗。","explain":"买家犹豫，卖家也不安。|读到最后，才知道这首诗就写给买家看。","alt":"壶不说在摆着青瓷碗的小摊前热情招手","key":"题诗安瓶上","choices":["一张降价的告示","题在瓶上的诗","自家的窑场地图"],"correct":1,"viewBox":"368 60 335 534","path":"M442 215L448 161 447 93Q454 85 467 83Q487 122 498 189L517 177Q528 159 535 123L545 105 577 111 594 72Q602 61 625 70Q615 163 627 214C722 266 707 377 667 535Q675 552 648 565C598 597 467 595 426 564Q415 558 417 536C386 426 321 259 442 215Z","width":1080,"height":651,"photo":"assets/p3.jpg","image":"assets/q3.png"},{"id":"P4","name":"“日日思前路”诗文瓷壶","date":"唐","dimensions":"高17cm、底径10.5cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"日日思前路，朝朝别主人。行行山水上，处处鸟啼新。","url":"https://www.csm.hn.cn/wyfcx/ge/show-155.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/3910ce18354a1332b300d5faba3c7853.jpg","prompt":"每天赶路，翻山又过水。|旅人觉得什么总有新鲜感？","success":"每到一处，鸟鸣都不同。","explain":"“日日、朝朝、行行、处处”，|四句都用叠字开头，读着像脚步声。","alt":"壶不说挑着小包袱沿山路前行","key":"鸟啼新","choices":["不同地方的鸟鸣","路边新换的酒旗","渡口陌生的船名"],"correct":0,"viewBox":"387 137 312 444","path":"M435 144 Q442 139 477 144Q544 151 627 144L658 144Q665 145 654 151C633 164 638 230 636 274C725 312 691 439 661 530Q675 553 637 566Q594 585 513 569L464 560Q414 553 426 529C396 463 356 300 449 269Q465 157 435 144Z","width":1080,"height":651,"photo":"assets/p4.jpg","image":"assets/q4.png"},{"id":"P5","name":"“一别行千里”诗文瓷壶","date":"唐","dimensions":"高19.7cm、底径15cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"一别行千里，来时未有期。月中三十日，无夜不相思。","url":"https://www.csm.hn.cn/wyfcx/weilaiyuan/show-184.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/78e7ae7735be8e890abf2b6a3b6f91b9.JPG","prompt":"一别千里，归期未定。|一个月里，有几晚会想起对方？","success":"每一晚。","explain":"“无夜不相思”，就是每晚都想念。|诗里说了有多远，没说何时再见。","alt":"想念远方的壶不说捧着脸，月下有一艘小船","key":"无夜不相思","choices":["十五那晚","临走前那晚","每一晚"],"correct":2,"viewBox":"377 106 313 474","path":"M415 116Q422 112 467 112L644 110Q658 116 643 118C605 116 624 221 624 263Q690 314 684 395C680 457 664 511 659 534Q668 554 627 566C578 582 467 576 418 558Q400 553 408 536C369 365 371 315 437 264C450 161 450 119 419 120Z","width":1080,"height":651,"photo":"assets/p5.jpg","image":"assets/q5.png"},{"id":"P6","name":"“我有方寸心”诗文瓷壶","date":"唐","dimensions":"高18cm、口径8cm、底径10.7cm","provenance":"长沙望城铜官窑窑址出土","collection":"长沙博物馆藏","inscription":"我有方寸心，无人堪共说。遣风吹却云，言向天边月。","url":"https://www.csm.hn.cn/wyfcx/book/show-102.html","imageSource":"https://www.csm.hn.cn/wyfcx/uploads/cf1fd1b70841a1189c32bc3faf2e5332.jpg","prompt":"还记得开场那首诗吗？|写诗的人请风帮什么忙？","success":"请风吹散挡住月亮的云。","explain":"开头说找不到人聊，后面就有了主意。|把云吹开，和月亮说。","alt":"壶不说侧身仰头，朝天上的月亮说悄悄话","key":"遣风吹却云","choices":["把信捎到故乡","把挡着月亮的云吹散","把窗前的灯吹灭"],"correct":1,"viewBox":"381 94 325 492","path":"M434 104Q452 90 637 110Q654 112 668 110Q670 114 654 120C635 127 639 238 648 263C711 307 718 363 670 539Q683 559 657 566C607 585 455 586 421 562Q411 555 421 539C391 427 349 316 444 255Q463 144 448 115Z","width":1080,"height":651,"photo":"assets/p6.jpg","image":"assets/q6.png"}]</script>
+<script src="opening.js"></script>
+</body></html>
