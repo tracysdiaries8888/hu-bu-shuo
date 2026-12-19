@@ -191,6 +191,7 @@ function finish(){
  ground.style.opacity=sun.style.opacity=pot.style.opacity='0';pot.style.visibility='hidden';
  replay.hidden=false;poemFrame(6);frames=[];readout.textContent=spoken;
  lastScroll=0;position=target=0;window.scrollTo(0,0);paintScroll(0);
+ restartScrollCue();
 }
 function paintScroll(progress){
  const t=Math.min(1,progress);
@@ -233,7 +234,7 @@ function reset(){
  cue.style.display='';hint.textContent='提起壶柄，向左倒';
  for(let l of letters)l.style.visibility='hidden';
  replay.hidden=true;size();mouse={x:CX,y:CY};blinkAt=readyAt+1750;
- idle(last,16);wake()
+ idle(last,16);wake();restartScrollCue()
 }
 function down(ev){
  if(state!=='idle'||drag||ev.button!==0)return;
@@ -305,7 +306,7 @@ function zoomIn(second){
  $('inscribed').innerHTML=item.inscription.replace('。','。<br>');
  $('exhibit').href=item.url;
  $('details').textContent=item.provenance+'　'+item.dimensions.replaceAll('、','　');
- zoom.showModal()
+ zoom.showModal();restartScrollCue()
 }
 $('exit').onclick=()=>zoom.close();
 $('relic').onclick=()=>zoomIn(false);
@@ -314,7 +315,7 @@ zoom.addEventListener('click',ev=>{if(ev.target===zoom)zoom.close()});
 function changeView(show){
  shown=show;
  quiz.classList.toggle('answered',show);
- result.hidden=evidence.hidden=!show;ask.hidden=scene.hidden=show
+ result.hidden=evidence.hidden=!show;ask.hidden=scene.hidden=show;restartScrollCue()
 }
 function register(index,focus=true){
  const item=levels[index];current=index;
@@ -498,6 +499,7 @@ function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function endScene(){
  clearTimers();spoke=false;goodbye.classList.remove('ready','said','shy');
  $('line').textContent='等一下。';
+ restartScrollCue();
  timers.push(setTimeout(()=>{goodbye.classList.add('ready');$('line').textContent='我还有一句话……'},1250),
  setTimeout(()=>goodbye.classList.add('shy'),4900))
 }
@@ -505,7 +507,7 @@ function thanks(){
  if(spoke)return;
  spoke=true;clearTimers();goodbye.classList.remove('ready','shy');goodbye.classList.add('said');
  $('line').innerHTML=[...'谢谢你听我说'].map((ch,i)=>'<span style="--n:'+i+'">'+ch+'</span>').join('');
- note(5,1.3)
+ note(5,1.3);restartScrollCue()
 }
 new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!spoke)endScene()},{threshold:.54}).observe(goodbye);
 lastGrip.onclick=thanks;
@@ -550,6 +552,75 @@ function boot(){
    window.scrollTo(0,offset);scroll();position=target;paintScroll(position);
  }
 }
+
+// Offer a way forward only on screens where scrolling can continue the story.
+const scrollCue = $('scrollCue');
+const translateSection = $('translate');
+const aboutEntry = document.querySelector('.aboutEntry');
+let cueTimer, cueScreen, missedClicks = 0, lastMiss = 0;
+
+function nextScrollStop() {
+ if (state !== 'poem' || zoom.open || document.hidden || document.querySelector('iframe')) return;
+ const y = window.scrollY;
+ const midpoint = y + innerHeight / 2;
+ if (y <= H * .06) return {id:'poem', top:H * 1.32, dark:true};
+ if (y >= H * 1.21 && midpoint < intro.offsetTop) return {id:'brand', top:intro.offsetTop};
+ if (midpoint >= intro.offsetTop && midpoint < quiz.offsetTop) return {id:'origin', top:quiz.offsetTop};
+ if ($('lastActs').hidden || midpoint < quiz.offsetTop) return;
+ if (midpoint < translateSection.offsetTop) {
+  if (shown) return {id:'answer', top:translateSection.offsetTop};
+  return;
+ }
+ if (midpoint < goodbye.offsetTop) return {id:'translate', top:goodbye.offsetTop};
+ if (spoke && midpoint < aboutEntry.offsetTop) return {id:'goodbye', top:aboutEntry.offsetTop, dark:true};
+}
+
+function revealScrollCue(id) {
+ const stop = nextScrollStop();
+ if (stop?.id !== id) return;
+ scrollCue.classList.toggle('cream', Boolean(stop.dark));
+ scrollCue.inert = false;
+ scrollCue.classList.add('visible');
+}
+
+function restartScrollCue() {
+ clearTimeout(cueTimer);
+ scrollCue.classList.remove('visible');
+ scrollCue.inert = true;
+ const id = nextScrollStop()?.id;
+ if (id !== cueScreen) {
+  cueScreen = id;
+  missedClicks = 0;
+ }
+ if (id) cueTimer = setTimeout(() => revealScrollCue(id), 10000);
+}
+
+window.addEventListener('scroll', () => {
+ missedClicks = 0;
+ restartScrollCue();
+}, {passive:true});
+window.addEventListener('resize', restartScrollCue);
+window.addEventListener('pageshow', restartScrollCue);
+document.addEventListener('visibilitychange', restartScrollCue);
+zoom.addEventListener('close', restartScrollCue);
+document.addEventListener('click', event => {
+ const stop = nextScrollStop();
+ if (stop?.id !== cueScreen || !stop || event.detail === 0 ||
+     event.target.closest('button, a, input, textarea, select, label, summary, dialog') ||
+     window.getSelection()?.toString()) return;
+ const now = performance.now();
+ missedClicks = now - lastMiss <= 4500 ? missedClicks + 1 : 1;
+ lastMiss = now;
+ if (missedClicks >= 3) revealScrollCue(stop.id);
+});
+scrollCue.onclick = () => {
+ const stop = nextScrollStop();
+ if (!stop) return;
+ missedClicks = 0;
+ restartScrollCue();
+ window.scrollTo({top:stop.top, behavior:still ? 'instant' : 'smooth'});
+};
+
 document.fonts.load('46px HuInk').then(()=>{if(lines)printVerse(lines)}).catch(()=>{});
 Promise.all([toy.decode(),squeeze.decode(),model.decode(),logo.decode()]).then(()=>{drawLastBody();selectVerse(0);boot();restore()});
 })();
